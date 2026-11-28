@@ -1,0 +1,25 @@
+# Signing material and secrets — never commit these
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+.env
+.env.*
+local.properties
+
+# Build outputs
+android/build/
+android/output/
+*.apk
+*.idsig
+
+# Local test tooling
+.tools/
+node_modules/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

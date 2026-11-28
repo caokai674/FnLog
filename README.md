@@ -1,0 +1,92 @@
+# 函数志FnLog（FnLog）
+
+> [!IMPORTANT]
+> ## 📦 下载 Android 测试版 APK
+>
+> **请前往 [Releases](https://github.com/dongminghe1145-bot/FnLog/releases) 页面，在对应版本的 “Assets” 中下载：**
+>
+> ### [`FnLog-v3.0.0-beta-android-universal.apk`](https://github.com/dongminghe1145-bot/FnLog/releases)
+>
+> **不要点击 “Code → Download ZIP”**，那是源代码，不能直接安装。
+>
+> 下载后请核对 Release 中的 SHA-256；Android 可能提示“未知来源/风险应用”，这是未通过 Google Play 分发的正常提示。只从本仓库 Release 安装，不要全局关闭 Play Protect。
+
+| 我想…… | 去哪里 |
+|---|---|
+| 安装 Android 测试版 | **Releases → Assets → `FnLog-v3.0.0-beta-android-universal.apk`** |
+| 查看/编译源码 | **Code → Download ZIP** 或 `git clone` |
+| 反馈问题 | **Issues** |
+
+一个离线优先、单文件网页 + Android WebView 壳的数学工作台。
+
+**状态：Beta 3.0.0-beta**  
+应用名：函数志FnLog  
+包名：`com.mathlab.functionworkshop`
+
+## 已实现
+
+- 科学计算器、计算历史
+- 函数图像、导数、切线、多曲线、参数 `k`
+- 爱心 / 玫瑰 / 蝴蝶参数曲线模板
+- 进制换算与公开汇率接口换算
+- 本地手写识别
+- 线性 / 二次 / 数值方程
+- 番茄钟 / 倒计时 / 秒表
+- 统计与线性回归
+- 变量与自定义函数
+- Apple Dark / Apple Light、跟随系统
+- 六种 Apple 强调色 + 深色白色 / 浅色黑色
+- 手机与 8.3 / 10.9 / 11 / 12.9 英寸平板适配
+- 自绘 FN 品牌标识、应用图标、原生启动页
+
+## 目录
+
+```text
+web/index.html          可直接打开的单文件网页
+android/                Android WebView 工程
+  AndroidManifest.xml
+  build.sh
+  assets/index.html     与 web/index.html 同步的页面
+  src/                  Java 原生壳
+  res/                  图标、启动页、主题资源
+  tools/make_icons.py   图标生成脚本
+```
+
+## 网页端
+
+直接用浏览器打开 `web/index.html`。核心功能不依赖服务器；只有“更新参考汇率”会访问公开接口。
+
+## Android 构建
+
+需要：`javac`、`aapt`、`dalvik-exchange`、`zipalign`、`apksigner`、Android API 23 的 `android.jar`。
+
+签名密钥**不在本仓库中**，也不会随源码分发。构建前设置自己的 keystore 与密码：
+
+```bash
+export KEYSTORE=/path/to/your-release.jks
+export KEY_ALIAS=your-key-alias
+read -rsp 'STORE_PASS: ' STORE_PASS; export STORE_PASS; echo
+read -rsp 'KEY_PASS: ' KEY_PASS; export KEY_PASS; echo
+cd android && ./build.sh
+```
+
+- 不要把 `.jks`、`.keystore`、密码、`.env` 提交到 Git。
+- 建议在 GitHub Actions 中使用 Secrets，或只在本地构建签名 APK。
+- 正式 keystore 丢失后，后续版本无法覆盖升级；请单独离线备份。
+
+## 网络与隐私
+
+- 汇率：`api.exchangerate-api.com` 与 `open.er-api.com` 两个公开接口，无 API Key、无账号、无请求签名。
+- 其余计算、绘图、手写、计时、统计均在本地运行。
+- 数据只保存在设备浏览器的 `localStorage`，不会上传。
+- 页面无第三方统计、无外部字体或脚本依赖。
+
+## 已知边界
+
+手写识别是本地模板匹配；汇率免费接口可能有延迟；函数图像固定使用弧度制；方程模块目前是 2 元 / 3 元线性方程和一元二次 / 数值解。
+
+## License
+
+MIT License · © 2026 dongminghe1145-bot
+
+详见 [LICENSE](LICENSE)。
